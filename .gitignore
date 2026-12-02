@@ -10,3 +10,11 @@ build
 # Ignore binaries
 *.class
 bin
+
+# Ignore backup files
+*~
+
+# Ignore Eclipse project metadata
+.project
+.classpath
+.settings/
