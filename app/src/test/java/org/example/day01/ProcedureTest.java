@@ -47,7 +47,7 @@ class ProcedureTest {
   }
 
   @Test
-  void getProduct_givenIds_returnsExpectedProduct() throws IOException {
+  void getProduct_givenTopIds_returnsExpectedProduct() throws IOException {
     // Arrange
     Procedure procedure = new Procedure();
     procedure.readInventory("/day01/input.txt");
@@ -57,5 +57,18 @@ class ProcedureTest {
 
     // Assert
     assertThat(topThreeIdsProduct).isEqualTo(126865256);
+  }
+
+  @Test
+  void getProduct_givenBottomIds_returnsExpectedProduct() throws IOException {
+    // Arrange
+    Procedure procedure = new Procedure();
+    procedure.readInventory("/day01/input.txt");
+
+    // Act
+    int topThreeIdsProduct = procedure.getProduct(procedure.getBottomThreeIds());
+
+    // Assert
+    assertThat(topThreeIdsProduct).isEqualTo(22929900);
   }
 }

@@ -36,6 +36,23 @@ class Procedure {
     return topThreeIds;
   }
 
+  public List<String> getBottomThreeIds() {
+    List<String> topThreeIds = new ArrayList<>();
+    PriorityQueue<Map.Entry<String, Integer>> priorityQueue = new PriorityQueue<>((a, b) -> {
+        return Integer.compare(a.getValue(), b.getValue());
+    });
+
+    for (Map.Entry<String, Integer> entry : inventory.getIdCount().entrySet()) {
+      priorityQueue.add(entry);
+    }
+
+    for (int i = 0; i < 3; i++) {
+      topThreeIds.add(priorityQueue.poll().getKey());
+    }
+
+    return topThreeIds;
+  }
+
   public int getProduct(List<String> ids) {
     int product = 1;
 
